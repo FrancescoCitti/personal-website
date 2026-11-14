@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="post">
     <h1>{{ .Title }}</h1>
-    <div class="album-description">{{ .Content }}</div>
+    {{ with .Content }}<div class="album-description">{{ . }}</div>{{ end }}
 </div>
 
 <div class="photo-gallery">
@@ -21,6 +21,11 @@
     {{ end }}
     {{ else }}
     <p>No images found in this album.</p>
+    {{ end }}
+    {{ range .Resources.ByType "video" }}
+        <div class="photo-wrap video-wrap">
+            <video src="{{ .RelPermalink }}#t=0.1" controls muted playsinline loop preload="metadata"></video>
+        </div>
     {{ end }}
 </div>
 
